@@ -1,0 +1,9 @@
+# Name|Spotify link
+# En Spotify: clic derecho en la playlist → Share → Copy link
+# Ejemplo:
+# Chill|https://open.spotify.com/playlist/37i9dQZF1DX4WYpdgoIcn6
+2026|https://open.spotify.com/playlist/37i9dQZEVXgLh3q4LzgUfn?si=86bdd5aadc694cd1
+N4|https://open.spotify.com/playlist/0OKWnALKUl2LyEdsua9wjF?si=97124ce2074c4b2e
+Minecraft|https://open.spotify.com/playlist/1DTz4y8pjXYBZaH155yfsT?si=cc4658c254b343b0
+Fiesta Veneca|https://open.spotify.com/playlist/1eyMUTZ9QPO4yLq4TIE3Iq?si=4a3f1838b6aa4593
+

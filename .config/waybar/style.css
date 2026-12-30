@@ -1,0 +1,32 @@
+@import url("../themes/current/waybar.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+.modules-left, .modules-center, .modules-right {
+  background: @bg;
+  border-radius: 12px;
+  padding: 0 10px;
+}
+
+#workspaces button {
+  color: @muted;
+  padding: 0 6px;
+}
+
+#workspaces button.active {
+  color: @accent;
+}
+
+#clock, #battery, #network, #pulseaudio, #tray {
+  color: @fg;
+  padding: 0 8px;
+}

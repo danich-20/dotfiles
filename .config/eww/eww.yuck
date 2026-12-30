@@ -1,0 +1,98 @@
+(defpoll hora :interval "1s" "date '+%H:%M'")
+(defpoll segundos :interval "1s" "date '+%S'")
+(defpoll fecha :interval "60s" "date '+%A, %B %d'")
+(defpoll saludo :interval "10m" "~/.config/eww/scripts/saludo.sh")
+(defpoll clima-icono :interval "15m" "curl -s 'wttr.in/?format=%c' || echo '?'")
+(defpoll clima-temp :interval "15m" "curl -s 'wttr.in/?format=%t' || echo '--'")
+(defpoll clima-desc :interval "15m" "curl -s 'wttr.in/?format=%C' || echo 'no data'")
+(defpoll bateria :interval "60s" "cat /sys/class/power_supply/BAT*/capacity | head -1")
+(defpoll playlists :interval "30s" "~/.config/eww/scripts/playlists.sh")
+(defpoll sysinfo :interval "60s" "~/.config/eww/scripts/sysinfo.sh")
+
+(deflisten cancion :initial "" "playerctl -p spotify --follow metadata --format '{{title}}' 2>/dev/null")
+(deflisten artista :initial "" "playerctl -p spotify --follow metadata --format '{{artist}}' 2>/dev/null")
+(deflisten estado :initial "Stopped" "playerctl -p spotify --follow status 2>/dev/null")
+(deflisten portada :initial "" "~/.config/eww/scripts/cover.sh")
+(deflisten visualizador :initial "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁" "~/.config/eww/scripts/cava.sh")
+
+(defvar mostrar_listas false)
+
+(defwidget anillo [valor icono etiqueta]
+  (box :class "anillo-box" :orientation "v" :space-evenly false
+    (circular-progress :class "anillo" :value valor :thickness 5 :start-at 75
+      (label :class "anillo-icono" :text icono))
+    (label :class "anillo-valor" :text "${round(valor, 0)}%")
+    (label :class "anillo-etiqueta" :text etiqueta)))
+
+(defwidget reloj []
+  (box :class "card" :orientation "v" :space-evenly false
+    (label :class "saludo" :text saludo :xalign 0)
+    (box :orientation "h" :space-evenly false :halign "start"
+      (label :class "hora" :text hora)
+      (label :class "segundos" :text segundos :valign "end"))
+    (label :class "fecha" :text fecha :xalign 0)
+    (box :class "clima" :orientation "h" :space-evenly false
+      (label :class "clima-icono" :text clima-icono)
+      (box :orientation "v" :space-evenly false :valign "center"
+        (label :class "clima-temp" :text clima-temp :xalign 0)
+        (label :class "clima-desc" :text clima-desc :xalign 0)))))
+
+(defwidget sistema []
+  (box :class "card" :orientation "h" :space-evenly true
+    (anillo :valor {EWW_CPU.avg} :icono "󰻠" :etiqueta "CPU")
+    (anillo :valor {EWW_RAM.used_mem_perc} :icono "󰍛" :etiqueta "RAM")
+    (anillo :valor bateria :icono "󰁹" :etiqueta "BATTERY")))
+
+(defwidget fetch []
+  (box :class "card fetch" :orientation "h" :space-evenly false
+    (image :class "fetch-logo" :path "/home/dani/.config/themes/current/logo.png" :image-width 120)
+    (label :class "fetch-info" :text sysinfo :xalign 0 :valign "center")))
+
+(defwidget musica []
+  (box :class "card" :orientation "v" :space-evenly false
+    (box :orientation "h" :space-evenly false
+      (box :class "portada" :style {portada != "" ? "background-image: url('${portada}');" : ""})
+      (box :class "musica-info" :orientation "v" :space-evenly false :valign "center"
+        (label :class "musica-etiqueta" :text {estado == "Playing" ? "NOW PLAYING" : "SPOTIFY"} :xalign 0)
+        (label :class "cancion" :text {cancion == "" ? "Nothing playing" : cancion} :limit-width 18 :xalign 0)
+        (label :class "artista" :text artista :limit-width 22 :xalign 0)
+        (box :class "controles" :orientation "h" :space-evenly false :halign "start"
+          (button :onclick "playerctl -p spotify previous" "󰒮")
+          (button :onclick "setsid -f ~/.config/eww/scripts/play.sh" {estado == "Playing" ? "󰏤" : "󰐊"})
+          (button :onclick "playerctl -p spotify next" "󰒭")
+          (button :onclick "eww update mostrar_listas=${!mostrar_listas}" "󰲸"))))
+    (label :class "visualizador" :text visualizador)
+    (revealer :reveal mostrar_listas :transition "slidedown" :duration "250ms"
+      (box :class "listas" :orientation "v" :space-evenly false
+        (label :class "musica-etiqueta" :text "PLAYLISTS" :xalign 0)
+        (scroll :vscroll true :hscroll false :height 160
+          (box :orientation "v" :space-evenly false
+            (for item in playlists
+              (button :class "lista" :onclick "setsid -f ~/.config/eww/scripts/play.sh '${item.uri}'"
+                (label :text "󰐊  ${item.name}" :xalign 0)))))))))
+
+(defwindow dashboard
+  :monitor 0
+  :geometry (geometry :x "30px" :y "60px" :width "360px" :anchor "top left")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  (box :orientation "v" :space-evenly false :spacing 12
+    (reloj)
+    (sistema)))
+
+(defwindow centro
+  :monitor 0
+  :geometry (geometry :y "60px" :anchor "top center")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  (fetch))
+
+(defwindow reproductor
+  :monitor 0
+  :geometry (geometry :x "30px" :y "60px" :width "340px" :anchor "top right")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  (musica))
