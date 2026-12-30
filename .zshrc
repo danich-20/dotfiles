@@ -112,3 +112,8 @@ export PATH=$PATH:/snap/bin
 alias ls='lsd'
 fastfetch --logo ~/.config/themes/current/logo.png --logo-type kitty-direct --logo-width 30 --structure Title:Separator:OS:Host:Kernel:Uptime:Shell:WM:Terminal:CPU:GPU:Memory:Battery:Colors
 alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+dotsync() {
+  dotfiles add -u
+  dotfiles commit -m "${1:-update}"
+  dotfiles push
+}
