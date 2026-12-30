@@ -26,3 +26,4 @@ done < <(grep '@define-color' "$THEMES/current/waybar.css")
 # Colores de eww
 grep '@define-color' "$THEMES/current/waybar.css" | sed -E 's/@define-color ([a-z0-9]+) (.*);/$\1: \2;/' > ~/.config/eww/_colors.scss
 eww reload 2>/dev/null
+makoctl reload 2>/dev/null
