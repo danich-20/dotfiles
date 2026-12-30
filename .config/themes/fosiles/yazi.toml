@@ -1,0 +1,23 @@
+[mgr]
+cwd = { fg = "#e8d5b5", bold = true }
+border_symbol = "│"
+border_style = { fg = "#5a3a30" }
+
+[indicator]
+parent = { fg = "#1e0c0a", bg = "#9c7a6b" }
+current = { fg = "#1e0c0a", bg = "#e8d5b5", bold = true }
+preview = { fg = "#1e0c0a", bg = "#9c7a6b" }
+
+[mode]
+normal_main = { fg = "#1e0c0a", bg = "#e8d5b5", bold = true }
+normal_alt = { fg = "#e8d5b5", bg = "#3a1c17" }
+select_main = { fg = "#1e0c0a", bg = "#c0603f", bold = true }
+select_alt = { fg = "#c0603f", bg = "#3a1c17" }
+unset_main = { fg = "#1e0c0a", bg = "#9c7a6b", bold = true }
+unset_alt = { fg = "#9c7a6b", bg = "#3a1c17" }
+
+[icon]
+dirs = []
+prepend_conds = [
+  { if = "dir", text = "💀", fg = "#e8d5b5" },
+]
