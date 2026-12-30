@@ -16,7 +16,8 @@
   },
   "network": {
     "format-wifi": "󰖩  {signalStrength}%",
-    "format-disconnected": "󰖪  sin red"
+    "format-disconnected": "󰖪  offline",
+    "on-click": "nm-connection-editor"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
